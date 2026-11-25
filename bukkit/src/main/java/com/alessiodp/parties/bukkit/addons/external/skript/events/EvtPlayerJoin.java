@@ -5,7 +5,6 @@ import ch.njol.skript.lang.Literal;
 import ch.njol.skript.lang.SelfRegisteringSkriptEvent;
 import ch.njol.skript.lang.SkriptEvent;
 import ch.njol.skript.lang.SkriptParser;
-import ch.njol.skript.lang.Trigger;
 import ch.njol.skript.registrations.EventValues;
 import ch.njol.skript.util.Getter;
 import com.alessiodp.parties.api.events.bukkit.player.BukkitPartiesPlayerPostJoinEvent;
@@ -17,10 +16,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.event.Event;
 
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 
 @SuppressWarnings("NullableProblems")
 public class EvtPlayerJoin extends SkriptEvent {
@@ -46,27 +42,14 @@ public class EvtPlayerJoin extends SkriptEvent {
 		EventValues.registerEventValue(BukkitPartiesPlayerPostJoinEvent.class, CommandSender.class, e ->  Bukkit.getPlayer(e.getPartyPlayer().getPlayerUUID()), EventValues.TIME_NOW);
 	}
 	
-	private static final List<Trigger> TRIGGERS = Collections.synchronizedList(new ArrayList<>());
-	
 	@Override
 	public boolean init(Literal<?>[] args, int matchedPattern, SkriptParser.ParseResult parseResult) {
 		return true;
 	}
 	
 	@Override
-	public boolean load() {
-		TRIGGERS.add(trigger);
-		return true;
-	}
-	
-	@Override
-	public void unload() {
-		TRIGGERS.remove(trigger);
-	}
-	
-	@Override
 	public boolean check(Event event) {
-		throw new UnsupportedOperationException();
+		return true;
 	}
 	
 	@Override
